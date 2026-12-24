@@ -29,7 +29,10 @@ const Sidebar: FC<FlexProps & { closeBtn?: ReactNode }> = ({
 	const title =
 		data?.shop?.name || process.env.NEXT_PUBLIC_STORE_NAME || 'Admin';
 
-	const rawItems: any[] = isFetching || !sidebarData ? sidebar : sidebarData;
+	const rawItems: any[] =
+		isFetching || !Array.isArray(sidebarData) || sidebarData.length === 0
+			? sidebar
+			: sidebarData;
 
 	const transformedItems: any[] = [];
 	rawItems?.forEach((item: any) => {
