@@ -38,7 +38,7 @@ const VFile: FC<InputContainerProps> = ({
 			const formData = new FormData();
 
 			// Append the file to the FormData object
-			formData.append('file', file);
+			formData.append('image', file);
 			formData.append('folder', 'products');
 
 			// Trigger the mutation with the FormData object
@@ -95,7 +95,8 @@ const VFile: FC<InputContainerProps> = ({
 					gap={4}>
 					<Link
 						{...linkCss}
-						href={value}>
+						href={value}
+						isExternal>
 						View Uploaded File
 					</Link>
 					<Flex

@@ -31,7 +31,7 @@ export const uploadApi = mainApi.injectEndpoints({
 		}),
 		addFile: builder.mutation<any, any>({
 			query: body => ({
-				url: `upload/file`,
+				url: `upload`,
 				method: 'POST',
 				body,
 				formData: true,
